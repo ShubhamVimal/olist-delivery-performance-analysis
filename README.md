@@ -1,8 +1,6 @@
 # Olist E-Commerce Delivery Reliability & Customer Experience Analysis
 
-I built this Excel project to understand how reliably orders were delivered across Olist's Brazilian e-commerce marketplace, where delays were more common, and how delivery outcomes related to customer reviews.
-
-The analysis uses the **Brazilian E-Commerce Public Dataset by Olist** and covers the period from **September 2016 to October 2018**.
+I built this Excel dashboard to understand how orders were delivered across Olist's Brazilian marketplace — where delays were more common, how delivery performance differed across states and product categories, and how delivery outcomes related to customer reviews.
 
 ## Dashboard Preview
 
@@ -22,67 +20,56 @@ The analysis uses the **Brazilian E-Commerce Public Dataset by Olist** and cover
 
 ![Product Analysis](screenshots/dashboard_04.png)
 
-## What I looked at
+## Key Findings
 
-- **Overall delivery:** order volume, on-time and late delivery rates, and delivery time.
-- **Customer experience:** review trends, rating distribution, and review scores by delivery status.
-- **Geography:** delivery performance by customer state and comparison of same-state and cross-state seller routes.
-- **Product categories:** categories with the most late orders, the highest late delivery rates, and the most eligible orders.
+Based on the full analysis period:
 
-## A few findings
-
-These figures use the full dataset unless noted otherwise.
-
-- **99,441 orders** are included in the analysis.
-- **93.23%** of eligible orders were delivered on time; **6.77%** were late.
+- **99,441 orders** were analysed, of which 96,476 had known delivery outcomes.
+- **93.23%** of eligible orders were delivered on time, while **6.77%** were late.
 - Average delivery time was **12.56 days**.
-- Cross-state seller routes had an **8.14%** late delivery rate, compared with **4.56%** for same-state routes. This is an observed difference in the data, not proof that route type causes delays.
-- Among product categories with more than 100 eligible orders, **20** had a late delivery rate above the overall 6.77% benchmark. **Audio** had the highest rate at **11.78%**.
-- **Office Furniture** had the longest average delivery time among categories meeting that order threshold: **20.64 days**.
-- Orders delivered late had a lower average review score (**2.27**) than orders delivered on time (**4.29**).
+- Cross-state seller routes had an **8.14%** late delivery rate, compared with **4.56%** for same-state routes.
+- Late orders received a lower average review score (**2.27**) than on-time orders (**4.29**).
+- Among product categories with more than 100 eligible orders, **20 categories** had late rates above the overall benchmark of 6.77%.
+- **Audio** had the highest late delivery rate (11.78%), while **Office Furniture** had the longest average delivery time (20.64 days) among those categories.
 
-## How the measures are defined
+The difference between same-state and cross-state delivery rates is an observed pattern in this data, not proof that route type causes delays.
 
-| Measure | Definition |
-|---|---|
-| Eligible orders | Orders classified as **On Time** or **Late**. Unknown outcomes are excluded. |
-| Late delivery rate | Late orders divided by eligible orders. |
-| Average delivery time | Average of valid delivery-duration records. Different delivery stages can have different numbers of valid records. |
-| Product-category threshold | Category KPIs and late-rate ranking use categories with **more than 100 eligible orders** in the selected period. The eligible-order table does not use this threshold. |
+## How I Measured Performance
 
-An order can contain products from more than one category, so it may appear in more than one category's results. Category counts should not be added together to reproduce the overall order count.
+- **Eligible Orders:** Orders classified as On Time or Late. Unknown outcomes are excluded.
+- **Late Delivery Rate:** Late Orders divided by Eligible Orders.
+- **Average Delivery Time:** Calculated using valid delivery-duration records.
+- **Category Threshold:** More than 100 eligible orders is required for category KPIs and late-rate comparisons. The other volume rankings do not use this threshold.
 
-The source data has **no orders for November 2016**. September 2016 has very few orders, so percentages for that month should be read with caution.
+An order can contain products from multiple categories, so it may appear in more than one category's results.
 
-## Built with
+There are no orders for November 2016. September 2016 has only one eligible order, so its delivery rate should be interpreted cautiously.
 
-- **Microsoft Excel** — dashboards, charts, KPIs and formatting
-- **Power Query** — data preparation and transformation
-- **PivotTables and Timelines** — summaries and month-based filtering
-- **Excel formulas** — calculations and dynamic dashboard outputs
-- **VBA** — state selection, map highlighting and map colour updates
+## Tools Used
 
-## Using the workbook
+- Microsoft Excel
+- Power Query
+- PivotTables and Timelines
+- Excel formulas and dynamic arrays
+- Charts and conditional formatting
+- VBA for interactive map selection, highlighting and colour updates
 
-The repository includes `Olist_Delivery_Performance_Portfolio.xlsm`.
+## Using the Workbook
 
-1. Download the workbook and open it in **Microsoft Excel desktop**.
-2. Enable macros to use the interactive state selection and map highlighting. Only enable macros for a workbook you trust.
-3. Use the Timelines to filter by month and the dashboard navigation to move between pages.
-4. On the Geographic Analysis page, select a state on the map. Use **All States** to clear the selection.
+The repository includes a macro-enabled Excel workbook.
 
-The workbook is protected to help prevent accidental changes to dashboard objects and workbook structure. This is protection against accidental edits, not a security feature. Excel for the web does not run the VBA map features, so use desktop Excel for the full experience.
+1. Download `Olist_Delivery_Performance_Portfolio.xlsm`.
+2. Open it using Microsoft Excel Desktop.
+3. Enable macros if you trust the workbook and want to use the interactive map.
+4. Use the Timelines to explore different months and the navigation controls to switch between dashboards.
+5. On the Geographic Analysis page, select a state on the map. Use **All States** to reset the selection.
 
-The prepared data is included in the workbook. The original CSV files are not included in this repository. Refreshing the Power Query steps may require downloading the Olist dataset and updating the source-file paths.
+The workbook is protected to help prevent accidental changes to dashboard elements. The full map interaction requires Excel Desktop because VBA macros do not run in Excel for the web.
 
-## Repository contents
+The prepared data is included in the workbook. The original CSV files are not included. Refreshing Power Query may require downloading the source files again and updating their file paths.
 
-- `Olist_Delivery_Performance_Portfolio.xlsm` — the macro-enabled Excel workbook
-- `screenshots/` — images of the four dashboard pages
-- `README.md` — project overview, findings and usage notes
+## Data Source
 
-## Dataset
+[**Brazilian E-Commerce Public Dataset by Olist — Kaggle**](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-**Brazilian E-Commerce Public Dataset by Olist** — available on [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
-
-Please refer to the original dataset page for its licence and reuse terms.
+The analysis covers orders from September 2016 to October 2018.
