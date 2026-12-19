@@ -8,19 +8,19 @@ The analysis uses the **Brazilian E-Commerce Public Dataset by Olist** and cover
 
 ### 1. Delivery Performance Overview
 
-![Delivery Performance Overview](screenshots/dashboard-overview.png)
+![Delivery Performance Overview](screenshots/dashboard_01.png)
 
 ### 2. Customer Experience
 
-![Customer Experience](screenshots/customer-experience.png)
+![Customer Experience](screenshots/dashboard_02.png)
 
 ### 3. Geographic Analysis
 
-![Geographic Analysis](screenshots/geographic-analysis.png)
+![Geographic Analysis](screenshots/dashboard_03.png)
 
 ### 4. Product Analysis
 
-![Product Analysis](screenshots/product-analysis.png)
+![Product Analysis](screenshots/dashboard_04.png)
 
 ## What I looked at
 
